@@ -138,7 +138,8 @@ const TABS = {
 };
 
 async function start() {
-  const rows = await api("staff_profile?select=*");
+const uid = JSON.parse(atob(S.tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub;
+const rows = await api("staff_profile?select=*&user_id=eq." + uid);
   if (!rows.length) { logout(); throw new Error("This account has no staff role yet. Ask an admin."); }
   S.me = rows[0];
   const view = h("main", {}, h("div", { className: "wrap", id: "view" }));
