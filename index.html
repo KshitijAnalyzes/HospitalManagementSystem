@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Hospital Name | Book a doctor online</title>
+<meta name="description" content="Find a doctor and request an appointment online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12263a; --muted:#51667a; --paper:#f6f9fa; --white:#fff;
+  --teal:#0b7a83; --teal-dark:#075d64; --sea:#dcebee; --line:#cfdde2;
+  --alert:#b3261e; --ok:#1c6b3a;
+  --serif:"Young Serif", Georgia, "Times New Roman", serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+a{color:var(--teal-dark)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* emergency bar */
+.emerg{background:var(--alert);color:#fff;font-size:15px}
+.emerg .wrap{display:flex;gap:16px;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.emerg a{color:#fff;font-weight:700}
+
+/* header */
+header.top{background:var(--white);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:22px;text-decoration:none;color:var(--ink)}
+nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a:hover{color:var(--teal-dark);text-decoration:underline}
+
+/* hero */
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.12;margin:0 0 18px}
+.lead{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 24px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{padding-left:18px;border-left:4px solid var(--teal)}
+.facts b{display:block}
+
+/* booking card */
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:26px;box-shadow:0 1px 0 var(--line)}
+.card h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 4px}
+.card .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 4px}
+input,select{width:100%;padding:11px 12px;font:inherit;color:var(--ink);background:var(--white);border:1px solid #9db2bb;border-radius:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14.5px;color:var(--muted)}
+.check input{width:auto;margin-top:5px}
+.check label{margin:0;font-weight:400;font-size:14.5px}
+button.go{margin-top:18px;width:100%;padding:13px;font:inherit;font-weight:700;color:#fff;background:var(--teal);border:0;border-radius:6px;cursor:pointer}
+button.go:hover{background:var(--teal-dark)}
+button.go:disabled{background:#8aa6ab;cursor:not-allowed}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:6px;font-size:15px;display:none}
+.msg.err{display:block;background:#fbe9e7;color:#7d1a14;border:1px solid #efb4ae}
+.msg.good{display:block;background:#e6f3ea;color:#14502b;border:1px solid #a9d3b7}
+
+/* sections */
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+section.block.alt{background:var(--white)}
+h2.sec{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 8px}
+.sec-sub{color:var(--muted);margin:0 0 28px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px}
+.tile h3{margin:0 0 4px;font-size:18px}
+.tile p{margin:0;color:var(--muted);font-size:15px}
+.tile .tag{display:inline-block;margin-top:10px;font-size:14px;background:var(--sea);color:var(--teal-dark);padding:2px 10px;border-radius:99px}
+.empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:8px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.contact h3{margin:0 0 6px;font-size:17px}
+.contact p{margin:0}
+
+footer{background:var(--ink);color:#d7e2e8;padding:32px 0;font-size:14.5px}
+footer a{color:#fff}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  nav a{margin:0 16px 0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="emerg">
+  <div class="wrap">
+    <span>Emergency? Do not book online. Call now.</span>
+    <a id="emerg-phone" href="tel:">Emergency number</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="hname">Your Hospital Name</a>
+    <nav aria-label="Main">
+      <a href="#book">Book a visit</a>
+      <a href="#departments">Departments</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>See the right doctor, at a time that suits you.</h1>
+      <p class="lead">Choose a department and doctor, pick a time, and send your request. Our reception team will call you to confirm.</p>
+      <ul class="facts">
+        <li><b>Outpatient hours</b><span id="hours"></span></li>
+        <li><b>Emergency</b><span>Open every day, all day. Call or come straight in.</span></li>
+        <li><b>Find us</b><span id="addr"></span></li>
+      </ul>
+    </div>
+
+    <div class="card" id="book">
+      <h2>Request an appointment</h2>
+      <p class="sub">Takes about a minute. This is a request until we confirm by phone.</p>
+      <div id="load-msg" class="msg"></div>
+      <form id="bookForm" novalidate>
+        <label for="dept">Department</label>
+        <select id="dept" required><option value="">Loading…</option></select>
+
+        <label for="doc">Doctor</label>
+        <select id="doc" required disabled><option value="">Choose a department first</option></select>
+
+        <div class="row">
+          <div>
+            <label for="date">Date</label>
+            <input id="date" type="date" required>
+          </div>
+          <div>
+            <label for="time">Time</label>
+            <select id="time" required disabled><option value="">Choose a date</option></select>
+          </div>
+        </div>
+
+        <label for="pname">Full name</label>
+        <input id="pname" autocomplete="name" required maxlength="100">
+
+        <div class="row">
+          <div>
+            <label for="gender">Gender</label>
+            <select id="gender" required>
+              <option value="">Select</option>
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="dob">Date of birth</label>
+            <input id="dob" type="date" required>
+          </div>
+        </div>
+
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" autocomplete="tel" required maxlength="20">
+                <label for="address">Address</label>
+        <input id="address" autocomplete="street-address" maxlength="200" placeholder="Area and city">
+
+        <div class="check">
+          <input id="consent" type="checkbox" required>
+          <label for="consent">I agree that the hospital may store these details to arrange my appointment and contact me about it.</label>
+        </div>
+
+        <button class="go" id="submitBtn" type="submit">Send request</button>
+        <p class="note">Please do not write medical details here. Tell the doctor in person.</p>
+        <div id="book-msg" class="msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="departments">
+  <div class="wrap">
+    <h2 class="sec">Departments</h2>
+    <p class="sec-sub">Care is organised by speciality, so you can go straight to the right team.</p>
+    <div class="grid" id="dept-list"><div class="empty">Loading departments…</div></div>
+  </div>
+</section>
+
+<section class="block" id="doctors">
+  <div class="wrap">
+    <h2 class="sec">Our doctors</h2>
+    <p class="sec-sub">Pick a doctor above to request a time with them.</p>
+    <div class="grid" id="doc-list"><div class="empty">Loading doctors…</div></div>
+  </div>
+</section>
+
+<section class="block alt" id="contact">
+  <div class="wrap">
+    <h2 class="sec">Contact</h2>
+    <p class="sec-sub">Reception can help with bookings, changes and directions.</p>
+    <div class="contact">
+      <div><h3>Phone</h3><p id="c-phone"></p></div>
+      <div><h3>Email</h3><p id="c-email"></p></div>
+      <div><h3>Address</h3><p id="c-addr"></p></div>
+      <div><h3>Outpatient hours</h3><p id="c-hours"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong id="fname"></strong>. This website is a demonstration: please enter sample details only until the hospital confirms it is ready for real patient data.</p>
+    <p>Your details are used only to arrange appointments. <a href="privacy.html">Privacy notice</a></p>
+  </div>
+</footer>
+
+<script>
+/* ============ EDIT THIS BLOCK ============ */
+const CFG = {
+  hospitalName: "Iris Vision Care",
+  emergencyPhone: "+977 9768448341",
+  phone: "+977 9861639059",
+  email: "info@irisvision.com",
+  address: "Baneshwor, Kathmandu Nepal",
+  hours: "Sunday to Friday, 9:00 am to 5:00 pm",
+  supabaseUrl: "https://irffxnfxjetatgkdqitj.supabase.co",
+  supabaseKey: "sb_publishable_qn4LpPrWlNUNzkI3-DWErA_V-DCplRB"
+};
+/* ========================================= */
+
+const SLOTS = ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30",
+               "14:00","14:30","15:00","15:30","16:00","16:30"];
+
+const $ = id => document.getElementById(id);
+let departments = [], doctors = [];
+
+// fill static text safely
+document.title = CFG.hospitalName + " | Book a doctor online";
+["hname","fname"].forEach(i => $(i).textContent = CFG.hospitalName);
+$("hours").textContent = $("c-hours").textContent = CFG.hours;
+$("addr").textContent = $("c-addr").textContent = CFG.address;
+$("c-phone").textContent = CFG.phone;
+$("c-email").textContent = CFG.email;
+$("emerg-phone").textContent = CFG.emergencyPhone;
+$("emerg-phone").href = "tel:" + CFG.emergencyPhone.replace(/[^+\d]/g, "");
+
+async function api(path, opts = {}) {
+  const res = await fetch(CFG.supabaseUrl + "/rest/v1/" + path, {
+    ...opts,
+    headers: {
+      "apikey": CFG.supabaseKey,
+      "Content-Type": "application/json",
+      ...(opts.headers || {})
+    }
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) {}
+  if (!res.ok) {
+    const m = (data && (data.message || data.hint)) || "Request failed";
+    throw new Error(m);
+  }
+  return data;
+}
+
+function show(el, kind, text) {
+  el.className = "msg " + kind;
+  el.textContent = text;
+}
+
+function option(value, text) {
+  const o = document.createElement("option");
+  o.value = value; o.textContent = text;
+  return o;
+}
+
+function tile(title, line, tag) {
+  const d = document.createElement("div");
+  d.className = "tile";
+  const h = document.createElement("h3"); h.textContent = title;
+  d.appendChild(h);
+  if (line) { const p = document.createElement("p"); p.textContent = line; d.appendChild(p); }
+  if (tag) { const s = document.createElement("span"); s.className = "tag"; s.textContent = tag; d.appendChild(s); }
+  return d;
+}
+
+async function load() {
+  try {
+    [departments, doctors] = await Promise.all([
+      api("department?select=department_id,name&order=name"),
+      api("doctor?select=doctor_id,full_name,specialization,department_id,department(name)&order=full_name")
+    ]);
+  } catch (e) {
+    show($("load-msg"), "err", "We could not load doctors right now. Please call reception to book. (" + e.message + ")");
+    $("dept").replaceChildren(option("", "Unavailable"));
+    $("dept-list").replaceChildren(Object.assign(document.createElement("div"), {className:"empty", textContent:"Departments could not be loaded."}));
+    $("doc-list").replaceChildren(Object.assign(document.createElement("div"), {className:"empty", textContent:"Doctors could not be loaded."}));
+    return;
+  }
+
+  // department dropdown + list
+  $("dept").replaceChildren(option("", "Select department"), ...departments.map(d => option(d.department_id, d.name)));
+  const dl = $("dept-list");
+  dl.replaceChildren();
+  if (!departments.length) dl.appendChild(Object.assign(document.createElement("div"), {className:"empty", textContent:"Departments will be listed here soon."}));
+  departments.forEach(d => {
+    const n = doctors.filter(x => x.department_id === d.department_id).length;
+    dl.appendChild(tile(d.name, n + (n === 1 ? " doctor" : " doctors")));
+  });
+
+  // doctor list
+  const dc = $("doc-list");
+  dc.replaceChildren();
+  if (!doctors.length) dc.appendChild(Object.assign(document.createElement("div"), {className:"empty", textContent:"Doctors will be listed here soon."}));
+  doctors.forEach(d => dc.appendChild(tile(d.full_name, d.specialization || "", d.department ? d.department.name : "")));
+}
+
+$("dept").addEventListener("change", () => {
+  const id = Number($("dept").value);
+  const list = doctors.filter(d => d.department_id === id);
+  $("doc").disabled = !id;
+  $("doc").replaceChildren(option("", id ? "Select doctor" : "Choose a department first"),
+    ...list.map(d => option(d.doctor_id, d.full_name + (d.specialization ? " (" + d.specialization + ")" : ""))));
+  refreshTimes();
+});
+$("doc").addEventListener("change", refreshTimes);
+$("date").addEventListener("change", refreshTimes);
+
+// date limits: tomorrow onwards; date of birth up to today
+(function () {
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  $("date").min = iso(t);
+  $("dob").max = iso(new Date());
+})();
+
+async function refreshTimes() {
+  const doc = $("doc").value, date = $("date").value, sel = $("time");
+  if (!doc || !date) {
+    sel.disabled = true;
+    sel.replaceChildren(option("", "Choose doctor and date"));
+    return;
+  }
+  let booked = [];
+  try {
+    const rows = await api("rpc/get_booked_slots", {
+      method: "POST",
+      body: JSON.stringify({ p_doctor: Number(doc), p_date: date })
+    });
+    booked = (rows || []).map(r => String(r.slot).slice(11, 16));
+  } catch (e) { /* if this fails the database still blocks double booking */ }
+  sel.disabled = false;
+  sel.replaceChildren(option("", "Select time"));
+  SLOTS.forEach(s => {
+    const o = option(s, booked.includes(s) ? s + " (taken)" : s);
+    if (booked.includes(s)) o.disabled = true;
+    sel.appendChild(o);
+  });
+}
+
+$("bookForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const msg = $("book-msg");
+  msg.className = "msg";
+  const v = {
+    doctor: $("doc").value, date: $("date").value, time: $("time").value,
+    name: $("pname").value.trim(), gender: $("gender").value,
+        dob: $("dob").value, phone: $("phone").value.trim(),
+    address: $("address").value.trim()
+  };
+  if (!v.doctor || !v.date || !v.time || !v.name || !v.gender || !v.dob || !v.phone) {
+    return show(msg, "err", "Please fill in every field.");
+  }
+  if (!/^[+\d][\d\s-]{6,19}$/.test(v.phone)) {
+    return show(msg, "err", "Enter a phone number using digits, spaces or dashes.");
+  }
+  if (!$("consent").checked) {
+    return show(msg, "err", "Please tick the box to agree that we may store your details.");
+  }
+  const btn = $("submitBtn");
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const id = await api("rpc/request_appointment", {
+      method: "POST",
+      body: JSON.stringify({
+        p_name: v.name, p_gender: v.gender, p_birth: v.dob, p_phone: v.phone,
+               p_doctor: Number(v.doctor), p_when: v.date + "T" + v.time + ":00",
+        p_address: v.address
+      })
+    });
+    show(msg, "good", "Request sent. Your reference number is " + id + ". Reception will call you on " + v.phone + " to confirm.");
+    $("bookForm").reset();
+    $("doc").disabled = true; $("doc").replaceChildren(option("", "Choose a department first"));
+    $("time").disabled = true; $("time").replaceChildren(option("", "Choose a date"));
+  } catch (e) {
+    show(msg, "err", e.message || "Something went wrong. Please try again or call reception.");
+    refreshTimes();
+  } finally {
+    btn.disabled = false; btn.textContent = "Send request";
+  }
+});
+
+load();
+</script>
+</body>
+</html>
